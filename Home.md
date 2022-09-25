@@ -2,7 +2,7 @@
 
 ## Navigation (com.arkivanov.decompose:decompose)
 ### Start
-Al conocer más sobre kotlin y compose, y al haber pensado más funcionalidades que una simple pantalla, ví la necesidad de usar navegación. Mientras que en web es más sencillo, por hacerlo en el día a día, a nivel compose desktop no lo es tanto; investigar, implementar, y volver a pensar el código fué enrealidad un dolor de cabeza.
+Al conocer más sobre kotlin y compose y al haber pensado más funcionalidades, ví la necesidad de usar navegación. Mientras que en web es más sencillo, a nivel compose desktop investigar, implementar, y volver a pensar el código fué enrealidad un dolor de cabeza.
 
 ### Implementation
 Elegí [Decompose](https://github.com/arkivanov/Decompose) por ser la única opción disponible y que tiene en mente aplicaciones de escritorio y android. De esta forma puedo avanzar a una implementación en móviles en el futuro. Basándome en una estructura de proyectos Decompose de ejemplos pude reconstruir su idea creando estas clases:
