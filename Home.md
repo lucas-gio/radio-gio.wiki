@@ -7,6 +7,8 @@ Al conocer más sobre kotlin y compose y al haber pensado más funcionalidades, 
 ### Implementation
 Elegí [Decompose](https://github.com/arkivanov/Decompose) por ser la única opción disponible y que tiene en mente aplicaciones de escritorio y android. De esta forma puedo avanzar a una implementación en móviles en el futuro. Basándome en una estructura de proyectos Decompose de ejemplos pude reconstruir su idea creando estas clases:
 
+#### Clases de navegación 
+
 navigation.**Component**: Interfaz con método render().
 
 navigation.**Root**: es es @composable principal. Llamado desde Main.kt por Window{ AppTheme {}}. Los demas @composables de la aplicación son hijos y están por debajo a nivel jerárquico.
@@ -24,8 +26,10 @@ Y contiene una clase sellada **Child** donde clada subclase representa a los com
 navigation.**RootComponentImpl**: Es la implementación del anterior. 
 
 * Se da forma a las acciones de navegación, para presentarlas en primer plano al ejecutarse el evento.
-* Se da forma al método render (este componente representa a RootComponent)
-* Contiene el atributo stack que pantalla se muestra al inicio (initialConfiguration), cuales estarán disponibles (source), y entre otras cosas una referencia al método que fabrique instancias de los componentes utilizar (childFactory).
+* Se da forma al método render por ser un componente.
+* Contiene el atributo stack que contiene la configuración de qué pantalla se muestra al inicio (initialConfiguration), cuales estarán disponibles (source), y entre otras cosas una referencia al método que fabrique instancias de los componentes utilizar (childFactory).
 * Similar a su clase base, declara una clase sellada Config con subclases que representa cada una pantalla disponible para seleccionar.
+
+#### Comportamiento
 
 La idea principal de decompose es que al navegar haciendo un click, por ejemplo, este click dispare un evento de acción de navegación (primer item de la lista) y el cuerpo de este método maneje siempre subclases de Config. Al llamar a bringToFront() con esta configuración, decompose determina cual componente utilizar basándose en el atributo stack (segundo item de la lista). El @composable navigation.Root escucha cambios sobre el stack, por lo tanto al haber una modificación se vuelve a llamar a su método Children() el cual llama a Scaffold() que a su vez llama al método render() de este nuevo componente a presentar en pantalla
