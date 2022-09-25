@@ -17,7 +17,7 @@ Declara acciones de navegación, por ej.
 * onSettingsNavigationItem(): al navegar a la pantalla de configuración
 * onRadioNavigationItem(): al navegar al listado de radios
 
-Y contiene una clase sellada Child donde clada subclase representa a una pantalla a la que se puede navegar, y que tienen todas un miembro Component, es decir, el objeto que se presentará (render()), por ej. 
+Y contiene una clase sellada **Child** donde clada subclase representa a los componentes que se utilizarán, y que tienen todas un miembro Component, es decir, el objeto que se presentará (render()), por ej. 
 * class Welcome(override val component: Component) : Child()
 * class Settings(override val component: Component) : Child()
 
